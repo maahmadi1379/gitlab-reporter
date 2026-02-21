@@ -1,0 +1,14 @@
+services:
+  gitlab-reporter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gitlab-reporter:latest
+    container_name: gitlab-reporter
+    ports:
+      - "8080:8080"
+    environment:
+      APP_DB_PATH: /data/db.sqlite3
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+    restart: unless-stopped

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitLab Reporter Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="top-header">
+        <div>
+          <h1>GitLab Reporter Dashboard</h1>
+          <p class="muted">Review mergeability, approvals, and latest pipeline status.</p>
+        </div>
+        <div class="top-controls">
+          <button id="theme-toggle" type="button" class="secondary-btn theme-toggle">Switch to Light mode</button>
+          <div id="user-profile" class="user-profile" hidden>
+            <img id="user-avatar" alt="GitLab user avatar" />
+            <div>
+              <a id="user-name-link" target="_blank" rel="noopener noreferrer"></a>
+              <p id="user-email" class="muted"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <details class="panel collapsible" id="connection-panel" open>
+        <summary>Connection Settings</summary>
+        <div class="panel-content">
+          <form id="config-form">
+            <label>
+              Self-Hosted GitLab URL
+              <input type="url" id="gitlab-url" placeholder="https://gitlab.example.com" required />
+            </label>
+
+            <label>
+              Access Token
+              <input type="text" id="access-token" placeholder="glpat-..." />
+            </label>
+
+            <div class="split-inputs">
+              <label>
+                Username
+                <input type="text" id="username" placeholder="username" />
+              </label>
+              <label>
+                Password
+                <input type="password" id="password" placeholder="password" />
+              </label>
+            </div>
+
+            <div class="repo-address-panel">
+              <label>Repository Addresses</label>
+              <div id="repo-address-list" class="repo-address-list"></div>
+              <div class="repo-address-actions">
+                <button type="button" id="add-repo-btn" class="secondary-btn">Add Repository</button>
+              </div>
+            </div>
+
+            <button type="submit">Validate and Load Repositories</button>
+          </form>
+
+          <p id="auth-result" class="muted"></p>
+          <ul id="validation-errors" class="error-list"></ul>
+        </div>
+      </details>
+
+      <details class="panel collapsible" id="repo-panel" hidden>
+        <summary>Select Repositories</summary>
+        <div class="panel-content">
+          <div id="repo-list" class="repo-list"></div>
+
+          <div class="refresh-controls">
+            <label>
+              Auto-refresh interval (seconds)
+              <input type="number" id="auto-refresh-seconds" min="5" value="60" />
+            </label>
+            <button id="toggle-auto-refresh" type="button" class="secondary-btn">Start Auto-refresh</button>
+            <p id="auto-refresh-status" class="muted">Auto-refresh is off.</p>
+          </div>
+
+          <div class="actions">
+            <button id="refresh-btn" type="button" class="secondary-btn">Refresh Now</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel collapsible" id="results-panel" open>
+        <summary>Open Merge Requests</summary>
+        <div class="panel-content">
+          <p id="last-update" class="muted"></p>
+          <ul id="fetch-errors" class="error-list"></ul>
+          <div id="results"></div>
+        </div>
+      </details>
+    </main>
+
+    <template id="mr-template">
+      <article class="mr-card">
+        <header>
+          <a class="mr-link" target="_blank" rel="noopener noreferrer"></a>
+          <span class="mr-meta"></span>
+        </header>
+        <div class="badges"></div>
+        <details>
+          <summary>Show Description</summary>
+          <div class="description"></div>
+        </details>
+        <div class="pipeline-box"></div>
+      </article>
+    </template>
+
+    <template id="repo-address-template">
+      <div class="repo-address-item">
+        <input type="text" class="repo-address-input" placeholder="group/subgroup/project or full URL" />
+        <button type="button" class="danger-btn remove-repo-btn">Remove</button>
+      </div>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
